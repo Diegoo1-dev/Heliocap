@@ -1036,7 +1036,7 @@ export const FilesScreen: React.FC = () => {
                       {activeSession.hasRaw && (
                         <div className="flex justify-between items-center p-3.5 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors">
                           <div className="flex flex-col">
-                            <span className="text-zinc-800 dark:text-zinc-200 font-bold">raw/frames.raw</span>
+                            <span className="text-zinc-800 dark:text-zinc-200 font-bold">RAW</span>
                             <span className="text-[10px] text-zinc-400 font-sans mt-0.5">Búfer crudo binario de fotogramas del sensor de la cámara</span>
                           </div>
                           <div className="flex items-center gap-4">
@@ -1073,7 +1073,7 @@ export const FilesScreen: React.FC = () => {
                       {activeSession.mp4Path && (
                         <div className="flex justify-between items-center p-3.5 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors">
                           <div className="flex flex-col">
-                            <span className="text-zinc-800 dark:text-zinc-200 font-bold">video/{getBasename(activeSession.mp4Path)}</span>
+                            <span className="text-zinc-800 dark:text-zinc-200 font-bold">Video MP4</span>
                             <span className="text-[10px] text-zinc-400 font-sans mt-0.5">Vídeo comprimido de revisión rápida</span>
                           </div>
                           <div className="flex items-center gap-4">
@@ -1112,7 +1112,7 @@ export const FilesScreen: React.FC = () => {
                       {activeSession.serPath && (
                         <div className="flex justify-between items-center p-3.5 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors">
                           <div className="flex flex-col">
-                            <span className="text-zinc-800 dark:text-zinc-200 font-bold">video/{getBasename(activeSession.serPath)}</span>
+                            <span className="text-zinc-800 dark:text-zinc-200 font-bold">Video SER</span>
                           </div>
                           <div className="flex items-center gap-4">
                             <span className="text-zinc-700 dark:text-zinc-300 font-mono">
@@ -1150,7 +1150,7 @@ export const FilesScreen: React.FC = () => {
                       {activeSession.imagesCount > 0 && (
                         <div className="flex justify-between items-center p-3.5 hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors">
                           <div className="flex flex-col">
-                            <span className="text-amber-600 dark:text-amber-500 font-bold">image/ (*.tiff)</span>
+                            <span className="text-amber-600 dark:text-amber-500 font-bold">Imágenes TIFF</span>
                             <span className="text-[10px] text-zinc-400 font-sans mt-0.5">Directorio con fotogramas TIFF individuales</span>
                           </div>
                           <div className="flex items-center gap-4">
