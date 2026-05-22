@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heliocap</title>
+    <script>
+      // Aplica el tema persistido ANTES de cualquier render para evitar el
+      // "flash" de fondo blanco al abrir en modo oscuro. Debe estar en <head>
+      // y antes de cualquier <link>/<style> para que la clase .dark esté
+      // presente en el primer paint del navegador.
+      (function () {
+        try {
+          var t = localStorage.getItem('heliocap:theme');
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) { /* ignore */ }
+      })();
+    </script>
+    <style>
+      /* Fondo aplicado a html y body antes de que cargue el CSS de la app.
+         Sin esto, el navegador usaría el blanco por defecto del HTML durante
+         el primer frame. */
+      html, body { margin: 0; background-color: #fafafa; }
+      html.dark, html.dark body { background-color: #0D0D0F; }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

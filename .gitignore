@@ -1,0 +1,7 @@
+node_modules/
+out/
+.gemini/
+.claude/
+Web alpha Heliocap (2)/
+.env
+*.log

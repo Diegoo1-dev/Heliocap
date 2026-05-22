@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900;
+  font-family: Helvetica, Arial, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.dark body {
+  @apply bg-zinc-950 text-zinc-100;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { @apply bg-zinc-100; }
+.dark ::-webkit-scrollbar-track { @apply bg-zinc-900; }
+::-webkit-scrollbar-thumb { @apply bg-zinc-300 rounded-sm; }
+.dark ::-webkit-scrollbar-thumb { @apply bg-zinc-800; }
+
+/* Range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  @apply bg-zinc-200;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+}
+.dark input[type="range"] {
+  @apply bg-zinc-800;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #EF9F27;
+  border-radius: 50%;
+  cursor: pointer;
+}
