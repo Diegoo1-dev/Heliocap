@@ -73,6 +73,30 @@ const api = {
     setROI: (startX: number, startY: number, width: number, height: number, bin?: number) => 
       ipcRenderer.invoke('svb:setROI', startX, startY, width, height, bin)
   },
+  zwo: {
+    available: () => ipcRenderer.invoke('zwo:available'),
+    list: () => ipcRenderer.invoke('zwo:list'),
+    connect: (cameraId: number) => ipcRenderer.invoke('zwo:connect', cameraId),
+    disconnect: () => ipcRenderer.invoke('zwo:disconnect'),
+    setParam: (type: number, value: number, auto?: boolean) => ipcRenderer.invoke('zwo:setParam', type, value, auto),
+    getParam: (type: number) => ipcRenderer.invoke('zwo:getParam', type),
+    startPreview: (opts?: any) => ipcRenderer.invoke('zwo:startPreview', opts),
+    stopPreview: () => ipcRenderer.invoke('zwo:stopPreview'),
+    setROI: (startX: number, startY: number, width: number, height: number, bin?: number) => 
+      ipcRenderer.invoke('zwo:setROI', startX, startY, width, height, bin)
+  },
+  playerone: {
+    available: () => ipcRenderer.invoke('playerone:available'),
+    list: () => ipcRenderer.invoke('playerone:list'),
+    connect: (cameraId: number) => ipcRenderer.invoke('playerone:connect', cameraId),
+    disconnect: () => ipcRenderer.invoke('playerone:disconnect'),
+    setParam: (type: number, value: number, auto?: boolean) => ipcRenderer.invoke('playerone:setParam', type, value, auto),
+    getParam: (type: number) => ipcRenderer.invoke('playerone:getParam', type),
+    startPreview: (opts?: any) => ipcRenderer.invoke('playerone:startPreview', opts),
+    stopPreview: () => ipcRenderer.invoke('playerone:stopPreview'),
+    setROI: (startX: number, startY: number, width: number, height: number, bin?: number) => 
+      ipcRenderer.invoke('playerone:setROI', startX, startY, width, height, bin)
+  },
   files: {
     listSessions: (baseDir: string) => ipcRenderer.invoke('files:listSessions', baseDir),
     deleteSession: (sessionDir: string) => ipcRenderer.invoke('files:deleteSession', sessionDir),

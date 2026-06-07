@@ -3,7 +3,7 @@ import { create } from 'zustand'
 export interface CameraDevice {
   id: string
   name: string
-  type: 'ascom' | 'directshow' | 'svbony'
+  type: 'ascom' | 'directshow' | 'svbony' | 'zwo' | 'playerone'
 }
 
 export interface SvbConnectedInfo {
@@ -34,13 +34,13 @@ interface CameraState {
   devices: CameraDevice[]
   connected: boolean
   connectedId: string | null
-  cameraType: 'ascom' | 'directshow' | 'svbony' | null
+  cameraType: 'ascom' | 'directshow' | 'svbony' | 'zwo' | 'playerone' | null
   stream: MediaStream | null
   svbInfo: SvbConnectedInfo | null
   connecting: boolean
   params: CameraParams
   setDevices: (d: CameraDevice[]) => void
-  setConnected: (id: string | null, type: 'ascom' | 'directshow' | 'svbony' | null, stream?: MediaStream | null, svbInfo?: SvbConnectedInfo | null) => void
+  setConnected: (id: string | null, type: 'ascom' | 'directshow' | 'svbony' | 'zwo' | 'playerone' | null, stream?: MediaStream | null, svbInfo?: SvbConnectedInfo | null) => void
   setConnecting: (v: boolean) => void
   setParam: <K extends keyof CameraParams>(k: K, v: CameraParams[K]) => void
   updateSvbInfo: (updates: Partial<SvbConnectedInfo>) => void

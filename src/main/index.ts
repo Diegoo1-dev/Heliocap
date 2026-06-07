@@ -6,6 +6,8 @@ import { registerCameraHandlers } from './ipc/camera'
 import { registerMountHandlers } from './ipc/mount'
 import { registerCaptureHandlers } from './ipc/capture'
 import { registerSvbCameraHandlers } from './ipc/svb-camera'
+import { registerZwoCameraHandlers } from './ipc/zwo-camera'
+import { registerPlayerOneCameraHandlers } from './ipc/playerone-camera'
 import { registerFilesHandlers } from './ipc/files'
 import { ensureStarted, stopBridge } from './ascom-ps'
 
@@ -138,6 +140,8 @@ app.whenReady().then(() => {
   registerMountHandlers()
   registerCaptureHandlers()
   registerSvbCameraHandlers()
+  registerZwoCameraHandlers()
+  registerPlayerOneCameraHandlers()
   registerFilesHandlers()
   createWindow()
 })
